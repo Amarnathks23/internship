@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ course.title }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/course.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-wrapper">
+
+    <div class="dashboard-card">
+
+        <h2>{{ course.title }}</h2>
+        <small>{{ course.code }}</small>
+
+        <p class="desc">{{ course.description }}</p>
+
+        <div class="course-meta-large">
+            <p>👨‍🏫 Instructor: <strong>{{ course.instructor }}</strong></p>
+            <p>⏳ Duration: <strong>{{ course.duration }}</strong></p>
+        </div>
+
+        <div class="action-row">
+
+    <a href="{% url 'user_dashboard' %}" class="btn secondary">
+        Back to Courses
+    </a>
+
+        {% if is_enrolled %}
+    
+        <span class="badge enrolled">
+            ✓ Already Enrolled
+        </span>
+
+        {% else %}
+
+        <a href="{% url 'enroll_course' course.id %}" class="btn primary">
+            Enroll Now
+        </a>
+
+        {% endif %}
+
+    </div>
+
+
+    </div>
+
+</div>
+
+{% endblock %}

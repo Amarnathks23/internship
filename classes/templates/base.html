@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Course Management{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <!-- LOGO REDIRECTS BASED ON USER TYPE -->
+    <a class="logo"
+       href="
+        {% if user.is_authenticated and user.is_staff %}
+            {% url 'admin_dashboard' %}
+        {% elif user.is_authenticated %}
+            {% url 'user_dashboard' %}
+        {% else %}
+            {% url 'index' %}
+        {% endif %}
+       ">
+        <h2>Course Class Manager</h2>
+    </a>
+
+
+    <nav>
+        <ul>
+
+            {% if user.is_authenticated %}
+
+                {% if user.is_staff %}
+                    <!-- ADMIN NAV -->
+                    <li><a href="{% url 'admin_dashboard' %}">Admin Dashboard</a></li>
+                    
+
+                {% else %}
+                    <!-- USER NAV -->
+                    <li><a href="{% url 'user_dashboard' %}">Dashboard</a></li>
+                    <li><a href="{% url 'my_courses' %}">My Courses</a></li>
+                {% endif %}
+
+                <li><a href="{% url 'logout' %}">Logout</a></li>
+
+            {% else %}
+
+                <!-- GUEST NAV -->
+                <li><a href="{% url 'login' %}">Login</a></li>
+                <li><a href="{% url 'register' %}">Register</a></li>
+
+            {% endif %}
+        </ul>
+    </nav>
+
+</header>
+
+
+<!-- PAGE CONTENT -->
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+
+<footer class="footer">
+    <p>© 2025 Course Class Management System</p>
+</footer>
+
+</body>
+</html>

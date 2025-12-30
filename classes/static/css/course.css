@@ -1,0 +1,59 @@
+.course-grid {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+}
+
+.course-card {
+    background: #f3f5ff;
+    border: 1px solid #c7d2ff;
+    border-radius: 14px;
+    padding: 16px;
+    transition: .25s;
+}
+
+.course-card:hover {
+    background: #e6ebff;
+    transform: translateY(-2px);
+}
+
+.course-card h3 {
+    color: #1f3c88;
+    margin-bottom: 4px;
+}
+
+.course-card small {
+    color: #666;
+}
+
+.course-card p {
+    font-size: 13px;
+    margin: 6px 0;
+}
+
+.course-meta {
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+.course-meta-large p {
+    margin: 4px 0;
+}
+
+.action-row {
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.badge.enrolled {
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: #e6ffe9;
+    color: #1f7a2e;
+    border: 1px solid #9fe4a8;
+    font-weight: 600;
+}

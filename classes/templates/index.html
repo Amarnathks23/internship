@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="home-container">
+
+    <div class="hero-card">
+
+        <h1>Course & Class Management Portal</h1>
+
+        <p>
+            A simple and smart platform to manage classes, courses, students, schedules
+            and academic activities in one place.
+        </p>
+
+        <div class="hero-btn-group">
+
+            {% if user.is_authenticated %}
+
+                {% if user.is_staff %}
+                    <a href="{% url 'admin_dashboard' %}" class="btn primary">
+                        Go to Admin Dashboard
+                    </a>
+                {% else %}
+                    <a href="{% url 'user_dashboard' %}" class="btn primary">
+                        Go to Dashboard
+                    </a>
+                {% endif %}
+
+            {% else %}
+                <a href="{% url 'login' %}" class="btn primary">Get Started</a>
+                <a href="{% url 'register' %}" class="btn secondary">Register</a>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

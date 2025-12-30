@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Admin Dashboard{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+{% block content %}
+
+<div class="dashboard-wrapper">
+
+    <div class="dashboard-card">
+
+        <div class="dash-header">
+            <h2>Admin Dashboard</h2>
+            <p>Welcome, <strong>{{ request.user.username }}</strong></p>
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="stats-grid">
+
+            <div class="stat-box blue">
+                <h3>{{ total_users }}</h3>
+                <p>Total Users</p>
+            </div>
+
+            <div class="stat-box green">
+                <h3>{{ total_courses }}</h3>
+                <p>Total Courses</p>
+            </div>
+
+            <div class="stat-box purple">
+                <h3>{{ total_enrollments }}</h3>
+                <p>Total Enrollments</p>
+            </div>
+
+        </div>
+
+        <div class="action-bar">
+            <a href="{% url 'add_course' %}" class="btn primary">➕ Add New Course</a>
+        </div>
+
+
+        <!-----------------------------
+             Course List & Enrollments
+        ------------------------------>
+        <h3 class="section-title">Courses & Enrollment Summary</h3>
+
+        <table class="table">
+            <tr>
+                <th>Course</th>
+                <th>Code</th>
+                <th>Instructor</th>
+                <th>Duration</th>
+                <th>Enrolled Users</th>
+            </tr>
+
+            {% for course in courses %}
+            <tr>
+                <td>{{ course.title }}</td>
+                <td>{{ course.code }}</td>
+                <td>{{ course.instructor }}</td>
+                <td>{{ course.duration }}</td>
+                <td>
+                    {{ enrollments|dictsort:"course.id"|length }}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+
+        <!-----------------------------
+             Enrolled Users
+        ------------------------------>
+        <h3 class="section-title">Enrolled Users</h3>
+
+        <table class="table">
+            <tr>
+                <th>User</th>
+                <th>Course</th>
+                <th>Enrolled On</th>
+            </tr>
+
+            {% for e in enrollments %}
+            <tr>
+                <td>{{ e.user.username }}</td>
+                <td>{{ e.course.title }}</td>
+                <td>{{ e.enrolled_on }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3">No enrollments yet.</td></tr>
+            {% endfor %}
+        </table>
+
+
+        <!-----------------------------
+             Registered Users
+        ------------------------------>
+        <h3 class="section-title">Registered Users</h3>
+
+        <table class="table">
+            <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Is Staff</th>
+            </tr>
+
+            {% for u in users %}
+            <tr>
+                <td>{{ u.username }}</td>
+                <td>{{ u.email }}</td>
+                <td>
+                    {% if u.is_staff %}
+                        Admin
+                    {% else %}
+                        User
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Courses{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-wrapper">
+
+    <div class="dashboard-card">
+
+        <h2>My Enrolled Courses</h2>
+
+        <div class="course-grid">
+
+            {% for e in enrollments %}
+
+            <div class="course-card">
+
+                <h3>{{ e.course.title }}</h3>
+                <small>{{ e.course.code }}</small>
+
+                <p>{{ e.course.description|truncatewords:16 }}</p>
+
+                <div class="course-meta">
+                    <span>👨‍🏫 {{ e.course.instructor }}</span>
+                    <span>⏳ {{ e.course.duration }}</span>
+                </div>
+
+                <a href="{% url 'course_detail' e.course.id %}" class="btn primary">
+                    View Course
+                </a>
+
+            </div>
+
+            {% empty %}
+                <p>You have not enrolled in any courses yet.</p>
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
